@@ -5,7 +5,6 @@
 <title>framenaldo — Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;family=Kanit:wght@400;600;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
 :root{--bg:#F1EDE3;--ink:#12100E;--a:#FF3D12;--b:#2433FF;--c:#D9FF3F;--light:#F1EDE3;--onA:#12100E;--gap:16px;
 --col:min(1200px,calc(100% - 220px));
@@ -70,7 +69,7 @@ button,input,textarea{font:inherit;color:inherit}
 .row{display:flex;gap:var(--gap)}
 .media{position:relative;min-width:0;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .media img,.media video,.media canvas{display:block;width:100%;height:auto}
-.blk{opacity:0;transform:translateY(28px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.blk{opacity:0;transform:translateY(20px);transition:opacity .4s ease-out,transform .4s ease-out}
 .blk.in{opacity:1;transform:none}
 .ttl{position:relative;flex:1 1 100%;display:flex;align-items:flex-end;gap:22px;padding:72px 16px 18px 0;margin-bottom:8px;border-bottom:3px solid var(--ink)}
 .ttl .no{flex:none;background:var(--a);color:var(--onA);font:400 clamp(28px,3.6vw,50px)/1 var(--display);padding:10px 14px;transform:rotate(-6deg) translateY(-6px)}
@@ -277,7 +276,7 @@ function rows(items){
 const revealed = new Set();
 const reveal = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); revealed.add(e.target.dataset.id); reveal.unobserve(e.target) }
-}), {rootMargin:'0px 0px 10% 0px'});
+}), {rootMargin:'0px 0px 25% 0px'});
 const player = new IntersectionObserver(es => es.forEach(e => {
   const m = e.target;
   if (e.isIntersecting) { const p = m.play(); if (p && p.catch) p.catch(() => {}) } else m.pause();
